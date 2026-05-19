@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo de Cursos — JAEC Solutions</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;color:#222;font-size:14px}
+  .wrap{max-width:960px;margin:0 auto;padding:2rem 1rem}
+
+  .hero{background:#1a1a2e;border-radius:12px;padding:2.5rem 2rem;margin-bottom:2rem;color:#fff}
+  .hero h1{font-size:28px;font-weight:700;letter-spacing:.5px;margin-bottom:4px}
+  .hero h1 span{color:#5DCAA5}
+  .hero .tagline{font-size:15px;color:#9FE1CB;margin-bottom:8px}
+  .hero p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.7;max-width:540px;margin-bottom:14px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:11px;padding:4px 12px;border-radius:99px;background:rgba(93,202,165,.15);color:#9FE1CB;border:1px solid rgba(93,202,165,.3)}
+  .badge.purple{background:rgba(127,119,221,.2);color:#AFA9EC;border-color:rgba(127,119,221,.4)}
+
+  h2.sec{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:1px;margin:2rem 0 .8rem}
+  .new-pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;background:#EEEDFE;color:#3C3489;border:1px solid #AFA9EC;margin-left:6px;vertical-align:middle}
+
+  .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px;margin-bottom:2rem}
+  .mod-card{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:.9rem 1.1rem;cursor:pointer;transition:border-color .15s}
+  .mod-card:hover{border-color:#aaa}
+  .mod-card.active{border:2px solid #1D9E75}
+  .mod-card.new-mod{border-color:#AFA9EC}
+  .mod-card.new-mod.active{border:2px solid #534AB7}
+  .mod-num{font-size:11px;color:#1D9E75;font-weight:600;margin-bottom:4px}
+  .mod-num.purple{color:#534AB7}
+  .mod-name{font-size:13px;font-weight:600;margin-bottom:3px}
+  .mod-count{font-size:11px;color:#888}
+
+  #content{margin-bottom:2rem}
+  .tbl-wrap{overflow-x:auto;border-radius:10px;border:1px solid #e0e0e0;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;padding:9px 12px;background:#f8f9fa;color:#555;font-weight:600;border-bottom:1px solid #e0e0e0}
+  td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#fafafa}
+  .dur{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11px;background:#E1F5EE;color:#0F6E56;border:1px solid #5DCAA5;white-space:nowrap}
+  .dur.purple{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC}
+
+  .int-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:2rem}
+  .int-card{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:1rem 1.2rem}
+  .int-card.new{border-color:#AFA9EC}
+  .int-title{font-size:13px;font-weight:600;margin-bottom:6px}
+  .int-obj{font-size:12px;color:#555;line-height:1.6;margin-top:5px}
+
+  .divider{height:1px;background:#e0e0e0;margin:1.5rem 0}
+
+  .cta{background:#E1F5EE;border-radius:10px;padding:1.5rem 2rem;border:1px solid #5DCAA5;margin-bottom:1rem}
+  .cta h3{font-size:15px;font-weight:700;color:#085041;margin-bottom:6px}
+  .cta p{font-size:13px;color:#0F6E56;line-height:1.6;margin-bottom:10px}
+  .cta-items{display:flex;gap:8px;flex-wrap:wrap}
+  .cta-item{font-size:12px;background:#fff;border:1px solid #9FE1CB;color:#0F6E56;padding:4px 12px;border-radius:99px}
+
+  footer{text-align:center;font-size:12px;color:#aaa;padding:1.5rem 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>JAEC <span>Solutions</span></h1>
+    <div class="tagline">Personas más fuertes, empresas más sólidas</div>
+    <p>Soluciones integrales en capacitación y desarrollo del talento para la industria y manufactura. Formamos líderes, fortalecemos equipos y transformamos organizaciones.</p>
+    <div class="badges">
+      <span class="badge">Modalidad presencial</span>
+      <span class="badge">Constancias DC-3</span>
+      <span class="badge">Industria y manufactura</span>
+      <span class="badge">Supervisores y líderes</span>
+      <span class="badge purple">Certificaciones SEP CONOCER</span>
+      <span class="badge purple">Registro STPS</span>
+    </div>
+  </div>
+
+  <h2 class="sec">Áreas de desarrollo — módulos originales</h2>
+  <div class="mod-grid" id="modGrid">
+    <div class="mod-card active" onclick="show(0,this)"><div class="mod-num">01</div><div class="mod-name">Liderazgo y supervisión</div><div class="mod-count">4 cursos · 25 min c/u</div></div>
+    <div class="mod-card" onclick="show(1,this)"><div class="mod-num">02</div><div class="mod-name">Trabajo en equipo</div><div class="mod-count">4 cursos · 25 min c/u</div></div>
+    <div class="mod-card" onclick="show(2,this)"><div class="mod-num">03</div><div class="mod-name">Cultura organizacional</div><div class="mod-count">4 cursos · 25 min c/u</div></div>
+    <div class="mod-card" onclick="show(3,this)"><div class="mod-num">04</div><div class="mod-name">Gestión del cambio</div><div class="mod-count">3 cursos · 25 min c/u</div></div>
+    <div class="mod-card" onclick="show(4,this)"><div class="mod-num">05</div><div class="mod-name">Desarrollo personal</div><div class="mod-count">5 cursos · 25 min c/u</div></div>
+  </div>
+
+  <h2 class="sec">Nuevos módulos recomendados <span class="new-pill">Basados en perfil del facilitador</span></h2>
+  <div class="mod-grid">
+    <div class="mod-card new-mod" onclick="show(5,this)"><div class="mod-num purple">06</div><div class="mod-name">NOM-035 y bienestar laboral</div><div class="mod-count">4 cursos · 30–60 min c/u</div></div>
+    <div class="mod-card new-mod" onclick="show(6,this)"><div class="mod-num purple">07</div><div class="mod-name">Reclutamiento y selección</div><div class="mod-count">4 cursos · 30–60 min c/u</div></div>
+    <div class="mod-card new-mod" onclick="show(7,this)"><div class="mod-num purple">08</div><div class="mod-name">Seguridad, 5S e ISO 9001</div><div class="mod-count">4 cursos · 30–90 min c/u</div></div>
+    <div class="mod-card new-mod" onclick="show(8,this)"><div class="mod-num purple">09</div><div class="mod-name">Indicadores y desempeño</div><div class="mod-count">3 cursos · 30–60 min c/u</div></div>
+  </div>
+
+  <div id="content"></div>
+
+  <div class="divider"></div>
+  <h2 class="sec">Cursos intensivos — originales</h2>
+  <div class="int-grid">
+    <div class="int-card"><div class="int-title">Liderazgo</div><span class="dur purple">3 hrs</span><div class="int-obj">Dirigir equipos de manera efectiva, promoviendo productividad y disciplina operativa.</div></div>
+    <div class="int-card"><div class="int-title">Inteligencia emocional aplicada al liderazgo</div><span class="dur purple">3 hrs</span><div class="int-obj">Gestionar emociones propias y del equipo para un liderazgo más efectivo.</div></div>
+    <div class="int-card"><div class="int-title">Valores y sentido de pertenencia</div><span class="dur purple">2 hrs</span><div class="int-obj">Fortalecer compromiso y alineación del personal con los objetivos de la empresa.</div></div>
+    <div class="int-card"><div class="int-title">Cultura organizacional y seguridad</div><span class="dur purple">3 hrs</span><div class="int-obj">Cultura orientada a la seguridad, prevención y cumplimiento de normas laborales.</div></div>
+    <div class="int-card"><div class="int-title">Comunicación asertiva</div><span class="dur purple">2 hrs</span><div class="int-obj">Transmitir instrucciones y retroalimentación de manera clara y efectiva.</div></div>
+    <div class="int-card"><div class="int-title">Resolución de conflictos</div><span class="dur purple">2 hrs</span><div class="int-obj">Identificar y resolver conflictos manteniendo un ambiente colaborativo.</div></div>
+    <div class="int-card"><div class="int-title">Toma de decisiones</div><span class="dur purple">2 hrs</span><div class="int-obj">Fortalecer la capacidad de análisis para el cumplimiento de metas organizacionales.</div></div>
+  </div>
+
+  <h2 class="sec">Talleres intensivos nuevos <span class="new-pill">Recomendados</span></h2>
+  <div class="int-grid">
+    <div class="int-card new"><div class="int-title">Implementación práctica de NOM-035</div><span class="dur purple">4 hrs</span><div class="int-obj">Guiar a las empresas en diagnóstico, aplicación y cumplimiento de la NOM-035-STPS-2018.</div></div>
+    <div class="int-card new"><div class="int-title">Entrevista por competencias</div><span class="dur purple">3 hrs</span><div class="int-obj">Conducir entrevistas estructuradas que permitan una selección objetiva y confiable.</div></div>
+    <div class="int-card new"><div class="int-title">Onboarding efectivo</div><span class="dur purple">2 hrs</span><div class="int-obj">Implementar procesos de inducción que aceleren la integración y reduzcan la rotación temprana.</div></div>
+    <div class="int-card new"><div class="int-title">Análisis y reducción de rotación</div><span class="dur purple">3 hrs</span><div class="int-obj">Identificar causas raíz de la rotación y diseñar estrategias de retención con KPI's.</div></div>
+    <div class="int-card new"><div class="int-title">Metodología 5S en planta</div><span class="dur purple">4 hrs</span><div class="int-obj">Implementar 5S para mejorar orden, limpieza y eficiencia operativa en producción.</div></div>
+    <div class="int-card new"><div class="int-title">KPI's de Recursos Humanos</div><span class="dur purple">3 hrs</span><div class="int-obj">Diseñar y analizar indicadores clave de RH para la toma de decisiones estratégicas.</div></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="cta">
+    <h3>¿Por qué elegir JAEC Solutions?</h3>
+    <p>Capacitación con respaldo real: más de 6 años formando líderes y equipos en empresas industriales de +800 colaboradores.</p>
+    <div class="cta-items">
+      <span class="cta-item">Registro STPS</span>
+      <span class="cta-item">Constancias DC-3</span>
+      <span class="cta-item">Presencial in-company</span>
+      <span class="cta-item">Programas a la medida</span>
+      <span class="cta-item">Certificaciones SEP CONOCER</span>
+      <span class="cta-item">Experiencia NOM-035</span>
+    </div>
+  </div>
+
+  <footer>JAEC Solutions · Capacitación y Desarrollo del Talento · jorge.85ec@gmail.com · 81 1688 1537</footer>
+</div>
+
+<script>
+const mods=[
+  {name:"Liderazgo y supervisión",isNew:false,courses:[
+    {n:"Liderazgo efectivo para supervisores",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Desarrollar habilidades de liderazgo, comunicación y manejo de grupos para motivar el aprendizaje y mejorar el desempeño del equipo."},
+    {n:"Supervisión productiva de equipos de trabajo",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Fortalecer competencias de supervisión, organización y coordinación de equipos mediante técnicas de liderazgo."},
+    {n:"Motivación del equipo",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Desarrollar estrategias de motivación y reconocimiento que impulsen el compromiso y desempeño de los colaboradores."},
+    {n:"Toma de decisiones",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Fortalecer la capacidad de análisis y evaluación de alternativas para tomar decisiones efectivas y oportunas."}
+  ]},
+  {name:"Trabajo en equipo y relaciones laborales",isNew:false,courses:[
+    {n:"Trabajo en equipo y alto desempeño",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Promover integración, colaboración y coordinación para alcanzar altos niveles de productividad y cumplimiento de metas."},
+    {n:"Comunicación efectiva en el trabajo",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Desarrollar habilidades de comunicación clara y oportuna que favorezcan la colaboración y reduzcan errores."},
+    {n:"Relaciones laborales positivas",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Fomentar relaciones basadas en respeto, colaboración y confianza para fortalecer el ambiente de trabajo."},
+    {n:"Manejo de conflictos laborales",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Brindar herramientas para identificar, prevenir y resolver conflictos laborales de manera efectiva."}
+  ]},
+  {name:"Cultura organizacional y compromiso",isNew:false,courses:[
+    {n:"Cultura organizacional y valores",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Fortalecer el conocimiento y práctica de valores organizacionales para alinear conductas con la cultura de la empresa."},
+    {n:"Sentido de pertenencia en el trabajo",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Impulsar el compromiso e identificación de los colaboradores con la organización."},
+    {n:"Actitud y profesionalismo en el trabajo",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Promover actitudes profesionales y responsables que contribuyan al desempeño eficiente."},
+    {n:"Clima laboral positivo",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Fomentar prácticas que favorezcan un ambiente laboral saludable, colaborativo y motivador."}
+  ]},
+  {name:"Gestión del cambio y adaptación",isNew:false,courses:[
+    {n:"Adaptación al cambio organizacional",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Desarrollar capacidad de adaptación ante cambios, promoviendo una actitud flexible y positiva."},
+    {n:"Mentalidad de mejora y aprendizaje",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Impulsar una cultura de aprendizaje continuo que permita el desarrollo personal y profesional."},
+    {n:"Transformación cultural en equipos",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Promover la adopción de nuevas prácticas y formas de trabajo que impulsen una transformación cultural positiva."}
+  ]},
+  {name:"Desarrollo personal en el trabajo",isNew:false,courses:[
+    {n:"Inteligencia emocional en el trabajo",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Desarrollar habilidades de autoconocimiento y manejo emocional que favorezcan relaciones laborales saludables."},
+    {n:"Manejo del estrés laboral",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Brindar herramientas para identificar y gestionar el estrés laboral favoreciendo bienestar y productividad."},
+    {n:"Actitud positiva y resiliencia",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Fortalecer la capacidad de mantener una actitud positiva y afrontar situaciones adversas con resiliencia."},
+    {n:"Comunicación asertiva",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Desarrollar habilidades para expresar ideas y necesidades de manera clara, respetuosa y efectiva."},
+    {n:"Toma de decisiones en el trabajo",d:"25 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Fortalecer la toma de decisiones responsables en el entorno laboral considerando análisis de situaciones."}
+  ]},
+  {name:"NOM-035 y bienestar laboral",isNew:true,courses:[
+    {n:"Introducción a la NOM-035-STPS-2018",d:"30 min",dir:"Gerentes de RH, supervisores y personal de SSPA",o:"Comprender el alcance, obligaciones y beneficios de la NOM-035 para prevenir factores de riesgo psicosocial."},
+    {n:"Factores de riesgo psicosocial en el trabajo",d:"45 min",dir:"Supervisores, jefes de turno y líderes de área",o:"Identificar los factores de riesgo psicosocial y su impacto en la salud y productividad del personal."},
+    {n:"Entornos organizacionales favorables",d:"30 min",dir:"Todo el personal operativo y de mando",o:"Promover prácticas de liderazgo, comunicación y organización que contribuyan a un entorno laboral favorable."},
+    {n:"Prevención de violencia laboral",d:"60 min",dir:"Todo el personal — mandos medios y operativos",o:"Sensibilizar al personal sobre formas de violencia laboral y mecanismos de prevención y denuncia."}
+  ]},
+  {name:"Reclutamiento, selección e inducción",isNew:true,courses:[
+    {n:"Proceso de reclutamiento y selección efectivo",d:"60 min",dir:"Coordinadores de RH, jefes de área y supervisores",o:"Conocer y aplicar las etapas del proceso de reclutamiento y selección para identificar al candidato idóneo."},
+    {n:"Entrevista por competencias",d:"45 min",dir:"Supervisores, jefes de área y personal de RH",o:"Desarrollar habilidades para conducir entrevistas estructuradas basadas en competencias para una selección objetiva."},
+    {n:"Inducción y onboarding efectivo",d:"45 min",dir:"Supervisores, encargados de área y personal de RH",o:"Diseñar e implementar procesos de inducción que aceleren la integración del nuevo colaborador."},
+    {n:"Estrategias para reducir rotación y ausentismo",d:"60 min",dir:"Gerentes, coordinadores de RH y supervisores",o:"Identificar causas raíz de la rotación y el ausentismo, y diseñar estrategias de retención medibles con KPI's."}
+  ]},
+  {name:"Seguridad, 5S e ISO 9001",isNew:true,courses:[
+    {n:"Seguridad e higiene en el trabajo",d:"60 min",dir:"Todo el personal operativo y supervisores",o:"Sensibilizar al personal sobre normas de seguridad, uso de EPP y prevención de accidentes en planta."},
+    {n:"Metodología 5S en áreas de producción",d:"90 min",dir:"Personal operativo, supervisores y líderes de línea",o:"Implementar las 5S para mejorar el orden, limpieza y eficiencia operativa en áreas de producción."},
+    {n:"Fundamentos de calidad ISO 9001",d:"60 min",dir:"Supervisores, coordinadores de calidad y mandos medios",o:"Comprender los principios del sistema de gestión de calidad ISO 9001:2015 y su aplicación en procesos operativos."},
+    {n:"Auditorías internas para no auditores",d:"60 min",dir:"Supervisores y líderes de área",o:"Introducir al participante en el proceso de auditoría interna, identificación de no conformidades y acciones correctivas."}
+  ]},
+  {name:"Indicadores, evaluación y desempeño",isNew:true,courses:[
+    {n:"KPI's de Recursos Humanos",d:"60 min",dir:"Coordinadores de RH, gerentes y supervisores",o:"Diseñar, interpretar y analizar indicadores clave de RH para la toma de decisiones estratégicas orientadas al negocio."},
+    {n:"Evaluación del clima laboral",d:"45 min",dir:"Coordinadores de RH y supervisores",o:"Comprender el diseño y aplicación de instrumentos para medir el clima laboral e interpretar resultados."},
+    {n:"Evaluación del desempeño por objetivos",d:"60 min",dir:"Supervisores, jefes de área y coordinadores de RH",o:"Aplicar metodologías de evaluación del desempeño basadas en objetivos y competencias para orientar el desarrollo del personal."}
+  ]}
+];
+
+let cur=0;
+function show(i,el){
+  cur=i;
+  document.querySelectorAll('.mod-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  render(i);
+}
+function render(i){
+  const m=mods[i];
+  const rows=m.courses.map(c=>`<tr>
+    <td style="font-weight:600;min-width:160px">${c.n}${m.isNew?'<span class="new-pill" style="margin-left:6px">Nuevo</span>':''}</td>
+    <td><span class="dur${m.isNew?' purple':''}">${c.d}</span></td>
+    <td style="color:#555;font-size:12px;min-width:120px">${c.dir}</td>
+    <td style="font-size:12px;color:#555;line-height:1.6">${c.o}</td>
+  </tr>`).join('');
+  document.getElementById('content').innerHTML=`
+    <h2 class="sec">${m.name}${m.isNew?'<span class="new-pill" style="margin-left:8px">Nuevo módulo</span>':''}</h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Curso</th><th>Duración</th><th>Dirigido a</th><th>Objetivo</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+}
+render(0);
+</script>
+</body>
+</html>
